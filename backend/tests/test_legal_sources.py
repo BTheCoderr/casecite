@@ -70,6 +70,29 @@ def test_parser_reads_headings_and_drops_navigation_scripts_and_contents():
     assert first.text_sha256 == sha256_text(first.text)
 
 
+def test_parser_joins_a_heading_wrapped_before_its_revision_marker():
+    wrapped = """<html><body>
+<h2>9991 Synthetic Title About 35 U.S.C.
+103 [R-01.2030]</h2>
+<p>FIXTURE TEXT ALPHA for a wrapped heading.</p>
+<h2>9991.01 Another Wrapped Title
+Continued [R-02.2031]</h2>
+<p>FIXTURE TEXT GAMMA stays with its own section.</p>
+<h2>9991.02 [Reserved]</h2>
+</body></html>
+"""
+    url = "https://www.uspto.gov/web/offices/pac/mpep/s9991.html"
+    sections = parse_mpep_page(wrapped, url)
+    assert [(s.section_id, s.revision_note) for s in sections] == [
+        ("9991", "R-01.2030"),
+        ("9991.01", "R-02.2031"),
+    ]
+    assert sections[0].title.startswith("Synthetic Title About 35 U.S.C. 103")
+    assert "103" not in {s.section_id for s in sections}
+    assert sections[0].text == "FIXTURE TEXT ALPHA for a wrapped heading."
+    assert sections[1].text == "FIXTURE TEXT GAMMA stays with its own section."
+
+
 def test_parser_finds_nothing_rather_than_guessing_on_an_unknown_layout():
     assert parse_mpep_page("<html><body><p>Hello</p></body></html>", PAGE_URL) == []
 
