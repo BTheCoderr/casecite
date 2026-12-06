@@ -965,11 +965,22 @@ jobs:
             SOURCE_COMMIT=${{ github.sha }}
           cache-from: type=gha
 
+      - name: Lowercase the SBOM image reference
+        id: sbom-image
+        if: github.event_name == 'push'
+        # github.repository keeps the owner's original case. Syft rejects that
+        # reference because OCI repository names are lowercase, and that is the
+        # name metadata-action tags and pushes. Run 45891405570 failed here
+        # after the image push succeeded.
+        env:
+          SBOM_IMAGE: ${{ env.REGISTRY }}/${{ github.repository }}:${{ github.sha }}
+        run: echo "ref=$(printf '%s' "$SBOM_IMAGE" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+
       - name: Generate SBOM
         if: github.event_name == 'push'
         uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c  # v0.24.3
         with:
-          image: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+          image: ${{ steps.sbom-image.outputs.ref }}
           format: cyclonedx-json
           output-file: sbom.json
 
