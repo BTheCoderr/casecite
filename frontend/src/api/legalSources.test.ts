@@ -32,4 +32,12 @@ describe('api/legalSources', () => {
     await a.getLegalSourceSection('a/b');
     expect(a.request).toHaveBeenCalledWith('/legal-sources/sections/a%2Fb');
   });
+
+  it('asks the server to review a question against stored text', async () => {
+    await a.analyzeStoredMpep('widget gasket');
+    expect(a.request).toHaveBeenCalledWith('/legal-sources/analysis', {
+      method: 'POST',
+      body: JSON.stringify({ question: 'widget gasket' }),
+    });
+  });
 });
