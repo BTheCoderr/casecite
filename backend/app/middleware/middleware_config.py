@@ -194,7 +194,7 @@ def configure_middleware(app: FastAPI) -> None:
         CORSMiddleware,
         allow_origins=cors_origins,
         allow_credentials=cors_allow_credentials,
-        allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=cors_headers,
         expose_headers=[
             "X-RateLimit-Limit",
