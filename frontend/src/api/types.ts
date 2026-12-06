@@ -1866,6 +1866,28 @@ export interface LegalSourceSectionDetail extends Omit<LegalSourceSectionHit, 's
   source: LegalSource;
 }
 
+export interface GroundedQuote {
+  section_id: string;
+  title: string;
+  revision_note: string;
+  url: string;
+  text_sha256: string;
+  fetched_at: string | null;
+  quote: string;
+  verified: boolean;
+  reason: string;
+}
+
+/** A server-checked review of stored public text. Findings are verified quotations only. */
+export interface GroundedAnalysis {
+  provider: string;
+  question: string;
+  notice: string;
+  source: LegalSource | null;
+  findings: GroundedQuote[];
+  unverified: GroundedQuote[];
+}
+
 export interface ApiClient {
   token: string | null;
 
@@ -2018,6 +2040,7 @@ export interface ApiClient {
   listLegalSources(): Promise<{ sources: LegalSource[] }>;
   searchLegalSourceSections(q: string, sourceId?: string | null): Promise<LegalSourceSearchResult>;
   getLegalSourceSection(sectionId: string): Promise<LegalSourceSectionDetail>;
+  analyzeStoredMpep(question: string): Promise<GroundedAnalysis>;
 
   // Patent Studio (Counsel)
   exportPatentReport(workspaceId: string, format: 'pdf' | 'docx'): Promise<Blob>;

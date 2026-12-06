@@ -43,6 +43,9 @@ _HEADING = re.compile(
     rf"\[(?P<rev>R-\d{{2}}\.\d{{4}})\]$"
 )
 _TOC_LINE = re.compile(rf"^(?:{_SECTION_NO})(?:-\d{{3,4}})?-\S")
+# A heading the USPTO wraps onto the next source line still starts with the
+# section number. The revision marker is what makes the joined lines a heading.
+_HEADING_START = re.compile(rf"^(?:{_SECTION_NO})(?:\s|$)")
 # A reserved slot prints a number and "[Reserved]" with no revision marker; it
 # ends the section before it and starts nothing.
 _RESERVED = re.compile(rf"^(?:{_SECTION_NO})(?:-\d{{3,4}})?\s*\[Reserved\]$", re.IGNORECASE)
@@ -106,10 +109,35 @@ def _lines(page_html: str) -> list[str]:
     return out
 
 
+def _complete_heading(lines: list[str], index: int) -> tuple[str, int]:
+    """Join a heading the page wraps before its revision marker.
+
+    A heading is sometimes broken across lines, so the section number is on
+    one line and ``[R-MM.YYYY]`` is on the next. The lines are joined only
+    when the result is a heading. Anything else, including a line that is
+    already its own heading, is left for the caller.
+    """
+    line = lines[index]
+    if _HEADING.match(line) or not _HEADING_START.match(line):
+        return line, index + 1
+    if _TOC_LINE.match(line) or _RESERVED.match(line):
+        return line, index + 1
+    joined = line
+    for follow in range(index + 1, min(index + 3, len(lines))):
+        nxt = lines[follow]
+        if _HEADING.match(nxt) or nxt == _TOP or _TOC_LINE.match(nxt) or _RESERVED.match(nxt):
+            break
+        joined = f"{joined} {nxt}"
+        if _HEADING.match(joined):
+            return joined, follow + 1
+    return line, index + 1
+
+
 def parse_mpep_page(page_html: str, url: str) -> list[ParsedSection]:
     """The sections printed on one official MPEP page, in page order.
 
     A section number that appears twice on a page keeps its first occurrence.
+    A heading wrapped onto a second line is read as one heading.
     """
     url = check_mpep_url(url)
     sections: list[ParsedSection] = []
@@ -132,7 +160,10 @@ def parse_mpep_page(page_html: str, url: str) -> list[ParsedSection]:
             )
         current, body = None, []
 
-    for line in _lines(page_html):
+    lines = _lines(page_html)
+    index = 0
+    while index < len(lines):
+        line, index = _complete_heading(lines, index)
         heading = _HEADING.match(line)
         if heading:
             close()

@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, it, expect, vi } from 'vitest';
 
 vi.mock('../api', () => ({
-  api: { listLegalSources: vi.fn(), searchLegalSourceSections: vi.fn() },
+  api: { listLegalSources: vi.fn(), searchLegalSourceSections: vi.fn(), analyzeStoredMpep: vi.fn() },
 }));
 
 import { api } from '../api';
@@ -53,6 +53,35 @@ describe('StoredMpepSearch', () => {
     expect(screen.getByText('Section revision R-01.2030; copied 2030-01-02')).toBeInTheDocument();
     expect(screen.getByText('FIXTURE TEXT ALPHA about a widget…')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Check § 9990 on the official page (USPTO)' })).toHaveAttribute('href', HIT.url);
+  });
+
+  it('shows a verified quotation and keeps an unverified one out of the findings', async () => {
+    a.listLegalSources.mockResolvedValue({ sources: [SOURCE] });
+    a.analyzeStoredMpep.mockResolvedValue({
+      provider: 'extractive',
+      question: 'widget',
+      notice: 'Issues for practitioner review only. This is not a patentability determination.',
+      source: SOURCE,
+      findings: [{
+        section_id: '9990', title: 'Synthetic Fixture Section', revision_note: 'R-01.2030',
+        url: HIT.url, text_sha256: HIT.text_sha256, fetched_at: HIT.fetched_at,
+        quote: 'FIXTURE TEXT ALPHA. This paragraph is placeholder text.', verified: true, reason: 'verified',
+      }],
+      unverified: [{
+        section_id: '9990.99', title: '', revision_note: '', url: '', text_sha256: '', fetched_at: null,
+        quote: 'This sentence was never stored.', verified: false, reason: 'unknown_section',
+      }],
+    });
+    render(<StoredMpepSearch />);
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Search the stored MPEP copy' }), { target: { value: 'widget' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Review stored sections' })); });
+    expect(a.analyzeStoredMpep).toHaveBeenCalledWith('widget');
+    expect(a.searchLegalSourceSections).not.toHaveBeenCalled();
+    expect(screen.getByText('FIXTURE TEXT ALPHA. This paragraph is placeholder text.')).toBeInTheDocument();
+    expect(screen.getByText(/Review method: extractive/)).toBeInTheDocument();
+    expect(screen.getByText(/not a patentability determination/)).toBeInTheDocument();
+    expect(screen.getByText(/§ 9990.99: unknown section/)).toBeInTheDocument();
+    expect(screen.queryByText('This sentence was never stored.')).toBeNull();
   });
 
   it('reports a failed search', async () => {
