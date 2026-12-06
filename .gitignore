@@ -2,6 +2,7 @@
 .env
 .env.local
 .env.production
+deploy/counsel-beta.env
 
 # Data directories
 data/
