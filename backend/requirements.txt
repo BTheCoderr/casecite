@@ -35,6 +35,9 @@ numpy<2.0
 protobuf>=5.29.6,<6
 # transitive via google-auth (pyasn1-modules); 0.6.5 clears CVE-2026-119194..119197
 pyasn1>=0.6.5
+# transitive via huggingface-hub; 4.2.4 is CVE-2026-144352 and the rest of that
+# batch. 4.3.0 clears every fix version pip-audit reported for 4.2.4.
+filelock>=4.3.0
 
 # Document processing
 # 6.21.4 clears the 2026 pypdf advisory batches (CVE-2026-119203..119209,
