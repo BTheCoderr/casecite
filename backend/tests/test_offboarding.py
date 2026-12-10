@@ -1,3 +1,5 @@
+# Modified from CaseCite by SmartProBono Counsel.
+# Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md.
 # ruff: noqa: F811  (the `users` fixture is imported from test_router_users)
 """Offboarding: deleting a user never silently destroys the firm's work.
 
