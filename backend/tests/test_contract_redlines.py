@@ -1,3 +1,5 @@
+# Modified from CaseCite by SmartProBono Counsel.
+# Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md.
 """Redlines: span-grounded LLM redrafts + deterministic tracked-change .docx."""
 
 import json

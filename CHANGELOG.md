@@ -1,3 +1,6 @@
+<!-- Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. -->
+
 # Changelog
 
 All notable changes to this project will be documented in this file.
