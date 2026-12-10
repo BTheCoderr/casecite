@@ -1,4 +1,6 @@
-# Contributing to CaseCite
+<!-- Modified from CaseCite by the SmartProBono Counsel project; upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. -->
+
+# Contributing to SmartProBono Counsel
 
 Thank you for your interest in contributing. This guide covers the development setup and workflow.
 
@@ -105,7 +107,7 @@ Code Owners" and "require status checks" switched on.
 
 ## Developer Certificate of Origin
 
-CaseCite is distributed under the Apache License 2.0, and contributions are
+SmartProBono Counsel is distributed under the Apache License 2.0, and contributions are
 accepted under the same terms (including its patent grant, section 3). To keep the licensing of the codebase clean, we
 use the [Developer Certificate of Origin](https://developercertificate.org/)
 (DCO) rather than a CLA: by signing off a commit you certify that you wrote the
@@ -140,7 +142,7 @@ uv pip compile requirements.txt --universal --generate-hashes --python-version 3
 ```
 
 `NOTICE.md` lists every bundled third-party package and its license. It is
-generated — regenerate it whenever either lock file changes:
+generated — regenerate it whenever any runtime lock file changes:
 
 ```bash
 python3 scripts/generate_notice.py

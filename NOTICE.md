@@ -1,17 +1,19 @@
 # Third-party notices
 
-CaseCite
-Copyright 2026 Thomas Unise
+SmartProBono Counsel, derived from CaseCite
+Copyright 2026 Thomas Unise (upstream CaseCite)
 
-CaseCite is licensed under the Apache License 2.0 (see `LICENSE`). It is built
+Counsel modifies the Apache-2.0 CaseCite baseline; see docs/counsel-independence-audit.md for the provenance and change inventory. Retain upstream notices.
+
+The project is licensed under the Apache License 2.0 (see `LICENSE`). It is built
 on the open-source packages below, each distributed under its own license.
-This file lists every package and its license; it does not reproduce the
+This file inventories runtime package license metadata; it does not reproduce the
 license texts. Those ship with the packages themselves: inside the Docker
 image under each Python package's `*.dist-info` directory, and in each
 frontend package's repository (linked below).
 
 This file is generated — do not edit it by hand. Regenerate it whenever
-`backend/requirements.lock` or `frontend/package-lock.json` changes:
+`backend/requirements.lock`, `frontend/package-lock.json`, or `word-addin/package-lock.json` changes:
 
 ```bash
 python3 scripts/generate_notice.py
@@ -235,6 +237,19 @@ universal, so it includes a few packages that install only on some platforms.
 | [y18n](https://www.npmjs.com/package/y18n) | 4.0.3 | ISC |
 | [yargs](https://www.npmjs.com/package/yargs) | 15.4.1 | MIT |
 | [yargs-parser](https://www.npmjs.com/package/yargs-parser) | 18.1.3 | ISC |
+| [zustand](https://www.npmjs.com/package/zustand) | 5.0.11 | MIT |
+
+## JavaScript (Word add-in bundle)
+
+6 production packages in `word-addin/package-lock.json`.
+
+| Package | Version | License |
+|---|---|---|
+| [js-tokens](https://www.npmjs.com/package/js-tokens) | 4.0.0 | MIT |
+| [loose-envify](https://www.npmjs.com/package/loose-envify) | 1.4.0 | MIT |
+| [react](https://www.npmjs.com/package/react) | 18.3.1 | MIT |
+| [react-dom](https://www.npmjs.com/package/react-dom) | 18.3.1 | MIT |
+| [scheduler](https://www.npmjs.com/package/scheduler) | 0.23.2 | MIT |
 | [zustand](https://www.npmjs.com/package/zustand) | 5.0.11 | MIT |
 
 ## System packages (Docker image)
