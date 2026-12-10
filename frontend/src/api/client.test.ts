@@ -1,8 +1,14 @@
+/* Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 vi.mock('../utils', () => ({ getCookie: vi.fn(() => null) }));
 
 import { api, formatErrorDetail } from './client';
+// Initialize the real stores before any failed refresh schedules a dynamic import.
+// This avoids racing the first module load with the account-gate tests.
+import { useAuthStore } from '../stores/authStore';
+import { useUIStore } from '../stores/uiStore';
 
 function jsonResponse(status: number, body: unknown): Response {
   return {
@@ -21,7 +27,10 @@ describe('api/client 401 handling', () => {
     api.token = null;
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    await vi.dynamicImportSettled();
+    useAuthStore.setState(useAuthStore.getInitialState(), true);
+    useUIStore.setState(useUIStore.getInitialState(), true);
     vi.unstubAllGlobals();
   });
 
@@ -75,7 +84,10 @@ describe('api/client error messages', () => {
     api.token = null;
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    await vi.dynamicImportSettled();
+    useAuthStore.setState(useAuthStore.getInitialState(), true);
+    useUIStore.setState(useUIStore.getInitialState(), true);
     vi.unstubAllGlobals();
   });
 
@@ -128,7 +140,10 @@ describe('api.authFetch', () => {
     api.token = 'stale';
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    await vi.dynamicImportSettled();
+    useAuthStore.setState(useAuthStore.getInitialState(), true);
+    useUIStore.setState(useUIStore.getInitialState(), true);
     vi.unstubAllGlobals();
   });
 
@@ -177,12 +192,14 @@ describe('api/client account gates', () => {
     api.token = 't';
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    await vi.dynamicImportSettled();
+    useAuthStore.setState(useAuthStore.getInitialState(), true);
+    useUIStore.setState(useUIStore.getInitialState(), true);
     vi.unstubAllGlobals();
   });
 
   it('a 403 with code password_change_required flags the signed-in user', async () => {
-    const { useAuthStore } = await import('../stores/authStore');
     useAuthStore.setState({ user: { id: 'u1', email: 'a@b.c', roles: ['attorney'] }, isAuthenticated: true });
     fetchMock.mockResolvedValueOnce(jsonResponse(403, {
       detail: 'Change your temporary password to continue.', code: 'password_change_required',
@@ -194,8 +211,6 @@ describe('api/client account gates', () => {
   });
 
   it('a 403 with code mfa_enrollment_required opens Settings on the Security tab', async () => {
-    const { useAuthStore } = await import('../stores/authStore');
-    const { useUIStore } = await import('../stores/uiStore');
     useUIStore.setState(useUIStore.getInitialState(), true);
     useAuthStore.setState({ user: { id: 'u1', email: 'a@b.c', roles: ['attorney'] }, isAuthenticated: true });
     fetchMock.mockResolvedValueOnce(jsonResponse(403, { detail: 'Set up MFA.', code: 'mfa_enrollment_required' }));
@@ -208,7 +223,6 @@ describe('api/client account gates', () => {
   });
 
   it('an ordinary 403 changes nothing', async () => {
-    const { useAuthStore } = await import('../stores/authStore');
     useAuthStore.setState({ user: { id: 'u1', email: 'a@b.c', roles: ['viewer'] }, isAuthenticated: true });
     fetchMock.mockResolvedValueOnce(jsonResponse(403, { detail: 'Insufficient permissions' }));
 
