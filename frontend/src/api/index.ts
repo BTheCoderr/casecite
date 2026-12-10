@@ -1,3 +1,5 @@
+/* Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. */
 // Barrel re-export — all domain modules attach methods to the shared api singleton.
 // Consumers continue to import { api, API_BASE_URL } from '../api' unchanged.
 import { api, API_BASE_URL } from './client';
