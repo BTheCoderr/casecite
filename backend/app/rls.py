@@ -1,3 +1,5 @@
+# Modified from CaseCite by SmartProBono Counsel.
+# Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md.
 """PostgreSQL row-level security: a second fence around user content.
 
 Every service function scopes its queries to the caller (owner, or member of
