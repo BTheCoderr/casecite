@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Counsel original migration utility. Apache-2.0; see LICENSE.
-# Exports only a tracked tree to an empty independent repository; never mirrors history.
+# Exports only a tracked tree to a known independent repository; never mirrors history.
 set -euo pipefail
 umask 077
 
@@ -20,6 +20,7 @@ apply="${2:-}"
 [[ "$ref" =~ ^[0-9a-f]{40}$ ]] || { echo "Provide an exact 40-character reviewed commit SHA." >&2; exit 2; }
 [[ -z "$apply" || "$apply" == "--apply" || "$apply" == "--apply-public" ]] || { usage; exit 2; }
 target="BTheCoderr/SmartProBonoCounsel"
+bootstrap="3927a300d7bb34c6068ad917261a5895ef3ec42c"
 baseline="bf235d45389a30670c32a12fcdfbd32204ca814e"
 for exe in git gh gitleaks tar; do
   command -v "$exe" >/dev/null || { echo "Missing required tool: $exe" >&2; exit 1; }
@@ -64,8 +65,6 @@ gh auth status
 }
 git -C "$stage" var GIT_AUTHOR_IDENT >/dev/null
 git -C "$stage" var GIT_COMMITTER_IDENT >/dev/null
-git -C "$stage" commit -s -m "Import reviewed SmartProBono Counsel snapshot" \
-  -m "Derived from CaseCite, Copyright 2026 Thomas Unise, Apache-2.0. Upstream baseline: $baseline. Reviewed source: $ref. Original Git history remains in BTheCoderr/casecite."
 expected_private=true
 if [[ "$apply" == "--apply-public" ]]; then
   expected_private=false
@@ -74,10 +73,24 @@ fi
 [[ "$(gh api "repos/$target" --jq "(.private == $expected_private and .fork == false)")" == "true" ]] || {
   echo "Unexpected repository state; no push performed." >&2; exit 1;
 }
-# Require an empty repository; never overwrite a populated repository.
-[[ "$(gh api "repos/$target/branches" --jq length)" == "0" ]] || {
-  echo "Destination already has branches; stop for review." >&2; exit 1;
+# Only the verified public landing-page commit is an acceptable parent.
+# Stop if anyone has changed the destination since initialization.
+[[ "$(gh api "repos/$target/branches" --jq 'length')" == "1" ]] || {
+  echo "Destination branch inventory changed; stop for review." >&2; exit 1;
 }
+[[ "$(gh api "repos/$target/branches/main" --jq .commit.sha)" == "$bootstrap" ]] || {
+  echo "Destination head changed; stop for review." >&2; exit 1;
+}
+git -C "$stage" -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
+  fetch --no-tags "https://github.com/$target.git" refs/heads/main
+[[ "$(git -C "$stage" rev-parse FETCH_HEAD)" == "$bootstrap" ]] || {
+  echo "Fetched destination head differs; stop." >&2; exit 1;
+}
+git -C "$stage" update-ref refs/heads/main "$bootstrap"
+# The index still contains exactly the reviewed source snapshot.
+[[ "$(git -C "$stage" write-tree)" == "$expected" ]] || exit 1
+git -C "$stage" commit -s -m "Import reviewed SmartProBono Counsel snapshot" \
+  -m "Derived from CaseCite, Copyright 2026 Thomas Unise, Apache-2.0. Upstream baseline: $baseline. Reviewed source: $ref. Original Git history remains in BTheCoderr/casecite."
 # Stop before any push if Actions cannot be disabled.
 gh api --method PUT "repos/$target/actions/permissions" -F enabled=false >/dev/null
 [[ "$(gh api "repos/$target/actions/permissions" --jq .enabled)" == "false" ]] || {
