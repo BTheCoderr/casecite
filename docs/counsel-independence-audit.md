@@ -157,3 +157,7 @@ The two recursive Git trees were complete (not truncated). Baseline: 943 blobs. 
 | `word-addin/src/screens/SignIn.tsx` | Modified upstream file — review for prominent change notice |
 | `word-addin/src/store.ts` | Modified upstream file — review for prominent change notice |
 | `word-addin/src/styles/pane.module.css` | Modified upstream file — review for prominent change notice |
+
+## Remediation progress (draft PR #20, 2026-12-10)
+
+Subsequent commits add explicit change notices to the baseline-modified source, tests, workflow and configuration; the generated npm lock is accompanied by `frontend/package-lock.json.NOTICE` rather than invalid JSON comments. The package manifest carries format-valid metadata. NOTICE and its generator retain original attribution and enumerate six Word production dependencies. README, roadmap, contribution, code owner, security and support documents now identify Counsel and its current repository. The migration script stages an exact reviewed tree in a private independent repository, excludes old history and local data, checks Gitleaks, and leaves Actions off. Its dry run and apply must be verified on an authenticated local machine. Full bundled license-text review, asset rights/branding, add-in identity, DCO review, public-release approval and new CI remain outstanding; adjacent generated-file notice treatment requires review. No public release or independent repository has been created by this branch.
