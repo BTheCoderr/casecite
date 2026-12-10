@@ -1,3 +1,5 @@
+/* Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. */
 import { useAuthStore } from '../stores/authStore';
 import { Icon } from '../components';
 import s from './AuthOverlay.module.css';

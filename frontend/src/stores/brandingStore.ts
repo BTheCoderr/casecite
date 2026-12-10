@@ -1,3 +1,5 @@
+/* Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. */
 import { create } from 'zustand';
 import { api } from '../api';
 import type { BrandingConfig } from '../api/types';
