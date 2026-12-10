@@ -1,3 +1,5 @@
+/* Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';

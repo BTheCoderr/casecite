@@ -1,3 +1,5 @@
+/* Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. */
 // Self-hosted build: focused on RAG over private documents and
 // CourtListener-backed case/judge lookups. The knowledge base (documents +
 // import sources) is not an analysis mode — it lives in its own Documents

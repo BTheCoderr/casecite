@@ -1,3 +1,5 @@
+/* Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. */
 import { test, expect } from '@playwright/test';
 
 // The emailed reset link lands on /reset-password?token=… and must work signed

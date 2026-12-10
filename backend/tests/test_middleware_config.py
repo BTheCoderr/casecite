@@ -1,3 +1,5 @@
+# Modified from CaseCite by SmartProBono Counsel.
+# Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md.
 """TrustedHost / CORS configuration (app/middleware/middleware_config.py).
 
 Regression: the production compose files set ALLOWED_HOSTS to the public

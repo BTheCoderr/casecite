@@ -1,3 +1,5 @@
+/* Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. */
 import { useEffect, useState, useCallback } from 'react';
 import { api } from '../../../api';
 import { useMfaStore } from '../../../stores/mfaStore';
