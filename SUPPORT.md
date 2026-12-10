@@ -1,17 +1,19 @@
+<!-- Modified from CaseCite by the SmartProBono Counsel project; upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. -->
+
 # Support
 
-CaseCite is self-hosted software maintained by a small team. There is no
+SmartProBono Counsel is self-hosted software maintained by a small team. There is no
 hosted service and no support desk; this page explains where each kind of
 question goes.
 
 | You have… | Go to |
 |-----------|-------|
-| A security vulnerability in CaseCite | **Private** report: <https://github.com/thomasunise/casecite/security/advisories/new> — never a public issue. See [SECURITY.md](SECURITY.md). |
-| A bug | [Open an issue](https://github.com/thomasunise/casecite/issues/new/choose) with steps to reproduce, the version or commit, and relevant logs (redact keys, client names and document text). |
-| A feature request | [Open an issue](https://github.com/thomasunise/casecite/issues/new/choose). Check [ROADMAP.md](ROADMAP.md) first. |
+| A security vulnerability in SmartProBono Counsel | **Private** report (if enabled; otherwise contact the maintainer privately): <https://github.com/BTheCoderr/casecite/security/advisories/new> — never a public issue. See [SECURITY.md](SECURITY.md). |
+| A bug | [Open an issue](https://github.com/BTheCoderr/casecite/issues/new/choose) with steps to reproduce, the version or commit, and relevant logs (redact keys, client names and document text). |
+| A feature request | [Open an issue](https://github.com/BTheCoderr/casecite/issues/new/choose). Check [ROADMAP.md](ROADMAP.md) first. |
 | A question about deploying or operating an instance | Read [docs/deployment.md](docs/deployment.md), [docs/secret-rotation.md](docs/secret-rotation.md) and [docs/subprocessors.md](docs/subprocessors.md); if the docs don't answer it, open an issue — an unclear doc is a bug. |
 | A code-of-conduct concern | See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). |
-| A licensing question, a paid private install, a support contract, or hosting CaseCite for others | Contact the maintainer, [@thomasunise](https://github.com/thomasunise), through GitHub. The [license](LICENSE) is the Apache License 2.0, so hosting CaseCite for others needs no separate agreement; the maintainer offers support and private installs commercially. |
+| A licensing question, a paid private install, a support contract, or hosting SmartProBono Counsel for others | Contact [@BTheCoderr](https://github.com/BTheCoderr) privately through GitHub. Apache-2.0 permits hosting and redistribution subject to its conditions. Commercial support is not currently offered by this project. |
 
 ## What to expect
 

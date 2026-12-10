@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
+# Modified from CaseCite by the SmartProBono Counsel project; upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md.
 """
 Regenerate NOTICE.md from the dependency sets that actually ship.
 
 Python: every package pinned in backend/requirements.lock (the hash-pinned set
 the Docker image installs), with license metadata from the PyPI JSON API.
-Frontend: every production (non-dev) package in frontend/package-lock.json.
+Frontend and Word add-in: production (non-dev) packages in their npm lockfiles.
 
 Run after any dependency change:
     python3 scripts/generate_notice.py            # rewrite NOTICE.md
@@ -24,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LOCK = ROOT / "backend" / "requirements.lock"
 PACKAGE_LOCK = ROOT / "frontend" / "package-lock.json"
+WORD_PACKAGE_LOCK = ROOT / "word-addin" / "package-lock.json"
 NOTICE = ROOT / "NOTICE.md"
 
 # Licences that cannot be redistributed inside an Apache-2.0 program: copyleft
@@ -52,18 +54,20 @@ LICENSE_OVERRIDES = {
 
 HEADER = """# Third-party notices
 
-CaseCite
-Copyright 2026 Thomas Unise
+SmartProBono Counsel, derived from CaseCite
+Copyright 2026 Thomas Unise (upstream CaseCite)
 
-CaseCite is licensed under the Apache License 2.0 (see `LICENSE`). It is built
+Counsel modifies the Apache-2.0 CaseCite baseline; see docs/counsel-independence-audit.md for the provenance and change inventory. Retain upstream notices.
+
+The project is licensed under the Apache License 2.0 (see `LICENSE`). It is built
 on the open-source packages below, each distributed under its own license.
-This file lists every package and its license; it does not reproduce the
+This file inventories runtime package license metadata; it does not reproduce the
 license texts. Those ship with the packages themselves: inside the Docker
 image under each Python package's `*.dist-info` directory, and in each
 frontend package's repository (linked below).
 
 This file is generated — do not edit it by hand. Regenerate it whenever
-`backend/requirements.lock` or `frontend/package-lock.json` changes:
+`backend/requirements.lock`, `frontend/package-lock.json`, or `word-addin/package-lock.json` changes:
 
 ```bash
 python3 scripts/generate_notice.py
@@ -136,9 +140,9 @@ def pypi_metadata(pin: tuple[str, str]) -> tuple[str, str, str, str]:
     return name, version, license_name, homepage
 
 
-def frontend_packages() -> list[tuple[str, str, str, str]]:
+def frontend_packages(lock: Path = PACKAGE_LOCK) -> list[tuple[str, str, str, str]]:
     """Production packages from package-lock.json (lockfile v3 carries licenses)."""
-    packages = json.loads(PACKAGE_LOCK.read_text(encoding="utf-8"))["packages"]
+    packages = json.loads(lock.read_text(encoding="utf-8"))["packages"]
     rows = set()
     for path, meta in packages.items():
         if not path or meta.get("dev"):
@@ -179,6 +183,7 @@ def build() -> tuple[str, list[str]]:
     with ThreadPoolExecutor(max_workers=8) as pool:
         python_rows = sorted(pool.map(pypi_metadata, pins), key=lambda r: r[0].lower())
     npm_rows = frontend_packages()
+    word_rows = frontend_packages(WORD_PACKAGE_LOCK)
     text = (
         HEADER
         + "\n## Python (backend image)\n\n"
@@ -188,10 +193,13 @@ def build() -> tuple[str, list[str]]:
         + "\n\n## JavaScript (frontend bundle)\n\n"
         + f"{len(npm_rows)} production packages in `frontend/package-lock.json`.\n\n"
         + table(npm_rows)
+        + "\n\n## JavaScript (Word add-in bundle)\n\n"
+        + f"{len(word_rows)} production packages in `word-addin/package-lock.json`.\n\n"
+        + table(word_rows)
         + "\n"
         + FOOTER
     )
-    return text, forbidden(python_rows) + forbidden(npm_rows)
+    return text, forbidden(python_rows) + forbidden(npm_rows) + forbidden(word_rows)
 
 
 def main() -> None:

@@ -1,4 +1,16 @@
-# Roadmap
+<!-- Modified from CaseCite by the SmartProBono Counsel project; upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. -->
+
+# SmartProBono Counsel roadmap
+
+## Community Edition priorities
+
+- Establish independent repository with compliant attribution, distribution notices, and original assets.
+- Verify isolated installation and production security with fictional data.
+- Publish provider-independent legal research, beginning with verified MPEP excerpts.
+- Improve documentation, contributor onboarding, and accessible legal workflows.
+- Keep core software Apache-2.0; hosted computing may have separate usage limits. No hosted service is available yet.
+
+The inherited platform capability inventory follows; availability in a live Counsel deployment is not implied.
 
 What ships today, what is planned, and — just as important for a firm
 evaluating the product — what does **not** exist yet.
