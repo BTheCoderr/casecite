@@ -1,0 +1,58 @@
+{
+  "jurisdiction": "US-RI",
+  "status": "research-only",
+  "reviewedByAttorney": false,
+  "publicUse": false,
+  "source": "https://www.courts.ri.gov/programs-services/Pages/Judicial-Records-Expungement-Information.aspx",
+  "observedOn": "2026-12-10",
+  "forms": [
+    {
+      "id": "DC-33",
+      "court": "district",
+      "observedRevision": "2025-02",
+      "url": "https://www.courts.ri.gov/Forms/Motion%20to%20Expunge%20or%20Seal%20and%20Affidavit.pdf"
+    },
+    {
+      "id": "Superior-27",
+      "court": "superior",
+      "category": "misdemeanor",
+      "observedRevision": "2025-07",
+      "url": "https://www.courts.ri.gov/Forms/Motion%20and%20Affidavit%20to%20Expunge%20or%20Seal%20Record%20-%20Misdemeanor-superior.pdf"
+    },
+    {
+      "id": "Superior-55",
+      "court": "superior",
+      "category": "felony",
+      "observedRevision": "2025-02",
+      "url": "https://www.courts.ri.gov/Courts/districtcourt/Documents/Motion%20and%20Affidavit%20to%20Expunge%20or%20Seal%20Record%20-%20Felony.pdf"
+    }
+  ],
+  "districtMotionFields": [
+    "defendantName",
+    "caseNumber",
+    "dateOfBirth",
+    "bciNumber",
+    "courtDivision",
+    "requestedRelief",
+    "counts",
+    "charges",
+    "dispositions",
+    "chargingAgency"
+  ],
+  "neverAutoComplete": [
+    "signature",
+    "noticeCertification",
+    "hearingDate",
+    "notarization",
+    "swornStatements"
+  ],
+  "releaseRequirements": [
+    "verify current official revision",
+    "record PDF hash",
+    "inspect complete PDF field mapping",
+    "attorney review",
+    "fictional fixture tests",
+    "privacy review"
+  ],
+  "eligibilityDetermination": "not implemented"
+}
