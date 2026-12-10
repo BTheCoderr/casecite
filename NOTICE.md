@@ -3,17 +3,20 @@
 SmartProBono Counsel, derived from CaseCite
 Copyright 2026 Thomas Unise (upstream CaseCite)
 
-Counsel modifies the Apache-2.0 CaseCite baseline; see docs/counsel-independence-audit.md for the provenance and change inventory. Retain upstream notices.
+Counsel modifies the Apache-2.0 CaseCite baseline. See
+`docs/counsel-independence-audit.md` for provenance and change inventory.
+Retain upstream notices.
 
 The project is licensed under the Apache License 2.0 (see `LICENSE`). It is built
 on the open-source packages below, each distributed under its own license.
-This file inventories runtime package license metadata; it does not reproduce the
-license texts. Those ship with the packages themselves: inside the Docker
-image under each Python package's `*.dist-info` directory, and in each
-frontend package's repository (linked below).
+This file inventories runtime package license metadata. It does not reproduce
+all license texts. Python and system package notices are supplied with the
+packages; frontend and Word package repositories are linked below.
+Verify and include all required license texts in distributed artifacts.
 
 This file is generated — do not edit it by hand. Regenerate it whenever
-`backend/requirements.lock`, `frontend/package-lock.json`, or `word-addin/package-lock.json` changes:
+`backend/requirements.lock`, `frontend/package-lock.json`, or
+`word-addin/package-lock.json` changes:
 
 ```bash
 python3 scripts/generate_notice.py
