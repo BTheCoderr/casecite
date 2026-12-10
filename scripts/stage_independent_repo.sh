@@ -7,7 +7,7 @@ umask 077
 usage() {
   cat <<'EOF'
 Usage: scripts/stage_independent_repo.sh <reviewed-full-commit-sha> [--apply]
-Default is a dry run. --apply creates a PRIVATE standalone repository and
+Default is a dry run. --apply uses the existing empty PRIVATE standalone repository and
 pushes only a signed-off initial snapshot. Actions remain disabled.
 Requires git, gh, gitleaks, tar, and an authenticated owner GitHub CLI.
 Use only after the snapshot is reviewed; this does not clear public release.
@@ -18,7 +18,7 @@ ref="$1"
 apply="${2:-}"
 [[ "$ref" =~ ^[0-9a-f]{40}$ ]] || { echo "Provide an exact 40-character reviewed commit SHA." >&2; exit 2; }
 [[ -z "$apply" || "$apply" == "--apply" ]] || { usage; exit 2; }
-target="BTheCoderr/SmartProBono-Counsel"
+target="BTheCoderr/SmartProBonoCounsel"
 baseline="bf235d45389a30670c32a12fcdfbd32204ca814e"
 for exe in git gh gitleaks tar; do
   command -v "$exe" >/dev/null || { echo "Missing required tool: $exe" >&2; exit 1; }
@@ -65,10 +65,12 @@ git -C "$stage" var GIT_AUTHOR_IDENT >/dev/null
 git -C "$stage" var GIT_COMMITTER_IDENT >/dev/null
 git -C "$stage" commit -s -m "Import reviewed SmartProBono Counsel snapshot" \
   -m "Derived from CaseCite, Copyright 2026 Thomas Unise, Apache-2.0. Upstream baseline: $baseline. Reviewed source: $ref. Original Git history remains in BTheCoderr/casecite."
-# Creation fails if the name is already in use; never overwrite an existing repo.
-gh repo create "$target" --private
 [[ "$(gh api "repos/$target" --jq '(.private == true and .fork == false)')" == "true" ]] || {
   echo "Unexpected repository state; no push performed." >&2; exit 1;
+}
+# Require an empty repository; never overwrite a populated repository.
+[[ "$(gh api "repos/$target/branches" --jq length)" == "0" ]] || {
+  echo "Destination already has branches; stop for review." >&2; exit 1;
 }
 # Stop before any push if Actions cannot be disabled.
 gh api --method PUT "repos/$target/actions/permissions" -F enabled=false >/dev/null
