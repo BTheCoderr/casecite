@@ -1,3 +1,5 @@
+/* Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. */
 import { IssueCard } from '../components/IssueCard';
 import { KeyTermsTable } from '../components/KeyTermsTable';
 import { Notice } from '../components/Notice';
