@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Counsel original migration utility. Apache-2.0; see LICENSE.
-# Exports only a tracked tree to a new private repository; never mirrors history.
+# Exports only a tracked tree to an empty independent repository; never mirrors history.
 set -euo pipefail
 umask 077
 
 usage() {
   cat <<'EOF'
-Usage: scripts/stage_independent_repo.sh <reviewed-full-commit-sha> [--apply]
-Default is a dry run. --apply uses the existing empty PRIVATE standalone repository and
-pushes only a signed-off initial snapshot. Actions remain disabled.
+Usage: scripts/stage_independent_repo.sh <reviewed-full-commit-sha> [--apply|--apply-public]
+Default is a dry run. --apply requires a PRIVATE destination.
+--apply-public allows the existing PUBLIC destination only after public-release
+clearance. Both push only a signed-off initial snapshot. Actions remain disabled.
 Requires git, gh, gitleaks, tar, and an authenticated owner GitHub CLI.
 Use only after the snapshot is reviewed; this does not clear public release.
 EOF
@@ -17,7 +18,7 @@ if [[ $# -lt 1 || $# -gt 2 ]]; then usage; exit 2; fi
 ref="$1"
 apply="${2:-}"
 [[ "$ref" =~ ^[0-9a-f]{40}$ ]] || { echo "Provide an exact 40-character reviewed commit SHA." >&2; exit 2; }
-[[ -z "$apply" || "$apply" == "--apply" ]] || { usage; exit 2; }
+[[ -z "$apply" || "$apply" == "--apply" || "$apply" == "--apply-public" ]] || { usage; exit 2; }
 target="BTheCoderr/SmartProBonoCounsel"
 baseline="bf235d45389a30670c32a12fcdfbd32204ca814e"
 for exe in git gh gitleaks tar; do
@@ -50,8 +51,8 @@ git -C "$stage" add -f -- .
 actual="$(git -C "$stage" write-tree)"
 [[ "$actual" == "$expected" ]] || { echo "Export differs from reviewed tree; stop." >&2; exit 1; }
 echo "Verified exact tracked tree: $actual"
-echo "Destination: $target (private standalone staging only)"
-if [[ "$apply" != "--apply" ]]; then
+echo "Destination: $target (independent snapshot)"
+if [[ -z "$apply" ]]; then
   echo "Dry run complete; no remote repository or deployment changed."
   exit 0
 fi
@@ -65,7 +66,12 @@ git -C "$stage" var GIT_AUTHOR_IDENT >/dev/null
 git -C "$stage" var GIT_COMMITTER_IDENT >/dev/null
 git -C "$stage" commit -s -m "Import reviewed SmartProBono Counsel snapshot" \
   -m "Derived from CaseCite, Copyright 2026 Thomas Unise, Apache-2.0. Upstream baseline: $baseline. Reviewed source: $ref. Original Git history remains in BTheCoderr/casecite."
-[[ "$(gh api "repos/$target" --jq '(.private == true and .fork == false)')" == "true" ]] || {
+expected_private=true
+if [[ "$apply" == "--apply-public" ]]; then
+  expected_private=false
+  echo "Public transfer selected. Run only after license, asset, secret and release review."
+fi
+[[ "$(gh api "repos/$target" --jq "(.private == $expected_private and .fork == false)")" == "true" ]] || {
   echo "Unexpected repository state; no push performed." >&2; exit 1;
 }
 # Require an empty repository; never overwrite a populated repository.
@@ -81,5 +87,5 @@ git -C "$stage" -c credential.helper= -c 'credential.helper=!gh auth git-credent
   push "https://github.com/$target.git" refs/heads/main:refs/heads/main
 remote_tree="$(gh api "repos/$target/git/commits/$(git -C "$stage" rev-parse HEAD)" --jq .tree.sha)"
 [[ "$remote_tree" == "$expected" ]] || { echo "Remote tree mismatch; review before further changes." >&2; exit 1; }
-echo "Private independent repository verified: https://github.com/$target"
-echo "Actions remain disabled. Review license, assets, security and governance before public release."
+echo "Independent repository verified: https://github.com/$target"
+echo "Actions remain disabled. Verify repository governance and release settings before enabling them."
