@@ -1,14 +1,18 @@
-# CaseCite — Private Legal RAG
+<!-- Modified from CaseCite by the SmartProBono Counsel project; upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. -->
 
-If you need help setting up or installing this on your infrastructure, contact me at https://thomasunise.com
+# SmartProBono Counsel
+
+Open-source legal research, document review, drafting and patent workflows. Learn. Prepare. Connect.
+
+**Community Edition — development preview.** This project is derived from [CaseCite](https://github.com/thomasunise/casecite) (Copyright 2026 Thomas Unise), at Apache-2.0 baseline `bf235d45389a30670c32a12fcdfbd32204ca814e`. It is independently maintained and not endorsed by the original project or any commercial legal AI provider.
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-CaseCite is an **open-source, self-hosted** legal research platform. Upload your firm's documents, ask questions, and research cases & judges — on infrastructure you control. Documents, the search index and chat history are stored on your own servers. AI features send your questions and the relevant document text to the AI providers **you** configure, under your own API keys (BYOK); nothing is sent to the CaseCite maintainers, and there is no telemetry. See [What leaves your infrastructure](#what-leaves-your-infrastructure).
+SmartProBono Counsel is an **open-source, self-hosted** legal research platform. Upload your firm's documents, ask questions, and research cases & judges — on infrastructure you control. Documents, the search index and chat history are stored on your own servers. AI features send your questions and the relevant document text to the AI providers **you** configure, under your own API keys (BYOK); nothing is sent to the project maintainers, and there is no telemetry. See [What leaves your infrastructure](#what-leaves-your-infrastructure).
 
 ## What it does
 
-Nine tools behind one login, all reading from the same document corpus.
+The inherited platform provides the tools below. Counsel adds Patent Studio, a manual prior-art and Office Action workbench, and stored MPEP search with server-verified excerpts. The patent features have been tested with fictional data; the hosted beta, live AI and Word-host verification are not yet complete.
 
 | | |
 |---|---|
@@ -23,18 +27,9 @@ Nine tools behind one login, all reading from the same document corpus.
 | **Judge intel** (`/judge-intel`) | Judge analytics from CourtListener. |
 | **Legal tools** (`/tools`) | Case lookup, citation check (a scan of citing opinions for negative-treatment language — not a Shepard's/KeyCite substitute), precedents, dockets, oral arguments, and case-law trends. |
 
-### Screenshots
+### Product preview
 
-Captured from the real UI against a mocked API with fictional firm, matter and
-case data (`frontend/e2e/screenshots.spec.ts`). No real client or case appears.
-
-| Research over the firm's documents | Knowledge Base |
-|---|---|
-| ![Research view: a question about a liability cap answered with inline citations to three source documents and the AI-review notice](docs/screenshots/research.png) | ![Knowledge Base: indexed documents grouped in matter folders with chunk counts](docs/screenshots/knowledge-base.png) |
-
-| Contract analysis | Citation check |
-|---|---|
-| ![Contracts view: analysis card with parties, executive summary and verified key terms over the contract text](docs/screenshots/contracts.png) | ![Citation check: result card with a negative-treatment badge, citing opinions and the AI-review notice](docs/screenshots/citation-check.png) |
+New Counsel screenshots will be captured from the verified application using fictional data. Upstream CaseCite screenshots remain available in the original project, not in this release snapshot.
 
 **Practice profile.** Nothing about any practice area is baked into the product.
 You state what you practice, CaseCite drafts a profile of what matters in that
@@ -83,8 +78,7 @@ license. In plain terms:
 - Your documents, prompts and outputs are yours. The license covers the
   CaseCite code, not what you put through it.
 
-Commercial support and private installs are available from the maintainer,
-[@thomasunise](https://github.com/thomasunise). See [SUPPORT.md](SUPPORT.md).
+The original maintainer offers support for upstream CaseCite. For Counsel, see [SUPPORT.md](SUPPORT.md). Our own hosted service and support contracts are not yet offered.
 Versions up to 1.3.0 were released under the Elastic License 2.0; that license
 continues to apply to those versions.
 
@@ -100,7 +94,7 @@ continues to apply to those versions.
 ### Run it (self-contained: bundles Postgres, Redis, and an HTTPS proxy)
 
 ```bash
-git clone https://github.com/thomasunise/casecite.git && cd casecite
+git clone https://github.com/BTheCoderr/casecite.git counsel-local && cd counsel-local
 cp .env.example .env
 
 # 1. Generate the three REQUIRED secrets (the .env.example placeholders

@@ -1,3 +1,5 @@
+# Modified from CaseCite by SmartProBono Counsel.
+# Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md.
 """Offboarding: what a departing user owns, and handing it to a colleague.
 
 Deleting an account used to destroy every matter, document, conversation

@@ -1,3 +1,5 @@
+# Modified from CaseCite by SmartProBono Counsel.
+# Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md.
 name: CI/CD Pipeline
 
 on:
@@ -913,6 +915,7 @@ jobs:
           # /health reports this as the running build.
           build-args: |
             SOURCE_COMMIT=${{ github.sha }}
+            OS_SECURITY_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -963,6 +966,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             SOURCE_COMMIT=${{ github.sha }}
+            OS_SECURITY_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
           cache-from: type=gha
 
       - name: Lowercase the SBOM image reference

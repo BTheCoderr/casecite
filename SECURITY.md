@@ -1,3 +1,5 @@
+<!-- Modified from CaseCite by the SmartProBono Counsel project; upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. -->
+
 # Security Policy
 
 ## Supported Versions
@@ -14,8 +16,8 @@ the latest release is supported; there are no back-ports to older versions.
 
 Please report vulnerabilities privately, not in a public issue or pull request.
 
-1. Use GitHub's private vulnerability reporting for this repository:
-   <https://github.com/thomasunise/casecite/security/advisories/new>
+1. Use GitHub's private vulnerability reporting for the current repository (if enabled; otherwise contact the maintainer privately via their GitHub profile, not a public issue):
+   <https://github.com/BTheCoderr/casecite/security/advisories/new>
 2. Include a description, the affected version or commit, steps to reproduce,
    the impact you expect, and a suggested fix if you have one.
 3. You will get an acknowledgement in the advisory thread. The project is
@@ -24,12 +26,12 @@ Please report vulnerabilities privately, not in a public issue or pull request.
 4. Please give us the chance to ship a fix before disclosing publicly. You will
    be credited in the advisory unless you ask not to be.
 
-If you operate a CaseCite instance and suspect it has been compromised, that is
+If you operate a Counsel instance and suspect it has been compromised, that is
 an incident in *your* deployment — follow [docs/incident-response.md](docs/incident-response.md).
 
 ## Security Architecture
 
-This section describes what the code does. It is not a certification: CaseCite
+This section describes what the code does. It is not a certification: Counsel
 is self-hosted software, and the operator is responsible for the host, the
 network, disk encryption, backups and the firm's own policies. No SOC 2, ISO
 27001 or HIPAA attestation is claimed or implied.

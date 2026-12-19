@@ -1,3 +1,5 @@
+<!-- Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. -->
 # SmartProBono Counsel for Word
 
 This is an independent fork of CaseCite, Copyright 2026 Thomas Unise, under Apache-2.0. See the repository LICENSE and NOTICE.md. The add-in is a development preview; use fictional data only. The existing contract analysis and research modes are not patent-specific Word analysis. No Microsoft Store or tenant deployment is implied.

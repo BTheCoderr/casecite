@@ -1,3 +1,5 @@
+# Modified from CaseCite by SmartProBono Counsel.
+# Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md.
 """Ethical walls: users who must never see a matter.
 
 A wall is an admin-managed deny-list entry on a matter. A walled user cannot

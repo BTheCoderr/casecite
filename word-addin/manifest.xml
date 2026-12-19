@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Modified from CaseCite by SmartProBono Counsel.
+Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. -->
 <!--
   SmartProBono Counsel for Word: task-pane add-in manifest (Word only).
 
@@ -14,7 +16,7 @@
   xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
   xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
   xsi:type="TaskPaneApp">
-  <Id>7c1a0a6e-4d8b-4f3e-9b1a-2c5d6e7f8a90</Id>
+  <Id>42ad1ea5-d267-4f85-9f79-b8d7b10edc21</Id>
   <Version>0.1.1.0</Version>
   <ProviderName>SmartProBono</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
@@ -22,7 +24,7 @@
   <Description DefaultValue="Analyze the open document, insert suggested rewrites as tracked changes, and research your firm's documents without leaving Word." />
   <IconUrl DefaultValue="https://localhost:3200/icons/icon-32.png" />
   <HighResolutionIconUrl DefaultValue="https://localhost:3200/icons/icon-80.png" />
-  <SupportUrl DefaultValue="https://github.com/BTheCoderr/casecite" />
+  <SupportUrl DefaultValue="https://github.com/BTheCoderr/SmartProBonoCounsel" />
   <AppDomains>
     <AppDomain>https://localhost:3200</AppDomain>
   </AppDomains>
@@ -87,7 +89,7 @@
         <bt:Image id="Icon.80" DefaultValue="https://localhost:3200/icons/icon-80.png" />
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://github.com/BTheCoderr/casecite" />
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://github.com/BTheCoderr/SmartProBonoCounsel" />
         <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3200/index.html" />
       </bt:Urls>
       <bt:ShortStrings>

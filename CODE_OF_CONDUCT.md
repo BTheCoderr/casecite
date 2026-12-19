@@ -1,3 +1,5 @@
+<!-- Modified from CaseCite by the SmartProBono Counsel project; upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md. -->
+
 # Code of Conduct
 
 ## Our Pledge
@@ -23,7 +25,7 @@ Examples of unacceptable behavior:
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the project maintainer, [@thomasunise](https://github.com/thomasunise), through GitHub (the "Report" option on the offending comment or profile reaches GitHub; to reach the maintainer directly, use the contact details on that profile). All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances. Reports are kept confidential.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the project maintainer, [@BTheCoderr](https://github.com/BTheCoderr), through GitHub (the "Report" option on the offending comment or profile reaches GitHub; to reach the maintainer directly, use the contact details on that profile). All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances. Reports are kept confidential.
 
 ## Attribution
 

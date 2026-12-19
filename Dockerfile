@@ -1,3 +1,5 @@
+# Modified from CaseCite by SmartProBono Counsel.
+# Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md.
 # Multi-stage Dockerfile for Coolify deployment
 # Stage 1: Build frontend with Vite
 # Stage 2: Serve both backend API and frontend from one container
@@ -45,7 +47,8 @@ ENV PYTHONUTF8=1 \
 
 # Install nginx, system dependencies, and security updates (distro versions,
 # not pinned — see the base-image note above)
-RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
+ARG OS_SECURITY_REFRESH=local
+RUN echo "OS security refresh: $OS_SECURITY_REFRESH" && apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     nginx \
     curl \
     gosu \

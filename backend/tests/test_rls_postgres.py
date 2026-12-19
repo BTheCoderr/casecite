@@ -1,3 +1,5 @@
+# Modified from CaseCite by SmartProBono Counsel.
+# Upstream copyright 2026 Thomas Unise. See LICENSE and NOTICE.md.
 """Row-level security is a real second fence (PostgreSQL only).
 
 Runs only when the suite is pointed at PostgreSQL (CI's Postgres job; locally
